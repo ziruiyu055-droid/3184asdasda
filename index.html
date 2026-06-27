@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>精神类药物档案</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="archive-header">
+            <div class="header-top">
+                <div class="archive-logo">
+                    <div class="logo-icon">📋</div>
+                    <div class="logo-text">
+                        <span class="logo-title">中央精神卫生档案室</span>
+                        <span class="logo-subtitle">Central Mental Health Archives</span>
+                    </div>
+                </div>
+                <div class="seal">
+                    <span class="seal-text">CONFIDENTIAL</span>
+                    <span class="seal-text-cn">机密文件</span>
+                </div>
+            </div>
+            
+            <div class="archive-title-section">
+                <h1 class="archive-title">精神类药物档案</h1>
+                <h2 class="archive-title-en">CONTROLLED MEDICATIONS ARCHIVE</h2>
+                <p class="archive-subtitle">CMHA-2024-0715</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div id="homePage" class="page active">
+                <div class="drug-list-section">
+                    <div class="section-header">
+                        <h3 class="section-title">药物列表</h3>
+                        <h4 class="section-title-en">MEDICATION LIST</h4>
+                        <span class="item-count">共 6 项 | Total 6 Items</span>
+                    </div>
+                    <div class="drug-list" id="drugList">
+                    </div>
+                </div>
+            </div>
+
+            <div id="detailPage" class="page">
+                <div class="detail-header">
+                    <button class="back-btn" id="backBtn">
+                        <span>←</span>
+                        <span>返回列表</span>
+                    </button>
+                    <div class="detail-archive-id" id="detailArchiveId"></div>
+                </div>
+                <div class="detail-content" id="detailContent">
+                </div>
+            </div>
+        </main>
+
+        <footer class="archive-footer">
+            <div class="footer-disclaimer">
+                <span>⚖️ 本档案受相关法律法规保护，未经授权不得复制或外泄。</span>
+                <span>This archive is protected by law. Unauthorized copying or disclosure is prohibited.</span>
+            </div>
+            <div class="footer-version">CMHA 2024 | Version v1.2</div>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

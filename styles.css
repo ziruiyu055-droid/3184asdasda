@@ -1,0 +1,500 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --paper-bg: #f5f0e1;
+    --text-primary: #3c2415;
+    --text-secondary: #5c3d2e;
+    --text-muted: #7a5d4a;
+    --border-color: #c9b896;
+    --accent-brown: #8b4513;
+    --seal-red: #8b0000;
+    --transition: all 0.2s ease;
+}
+
+body {
+    font-family: 'Noto Serif SC', 'Georgia', serif;
+    background-color: var(--paper-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 80px;
+}
+
+.archive-header {
+    padding: 20px 16px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.archive-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 24px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.logo-subtitle {
+    font-size: 8px;
+    color: var(--text-muted);
+    font-family: 'Special Elite', monospace;
+    letter-spacing: 1px;
+}
+
+.seal {
+    width: 56px;
+    height: 56px;
+    border: 1.5px solid var(--seal-red);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(139, 0, 0, 0.05);
+    transform: rotate(-12deg);
+    opacity: 0.7;
+}
+
+.seal-text {
+    font-size: 7px;
+    color: var(--seal-red);
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-family: 'Special Elite', monospace;
+}
+
+.seal-text-cn {
+    font-size: 8px;
+    color: var(--seal-red);
+    font-weight: 600;
+}
+
+.archive-title-section {
+    text-align: center;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.archive-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 3px;
+    margin-bottom: 2px;
+}
+
+.archive-title-en {
+    font-size: 10px;
+    font-family: 'Special Elite', monospace;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.archive-subtitle {
+    font-size: 11px;
+    font-family: 'Special Elite', monospace;
+    color: var(--text-muted);
+}
+
+.main-content {
+    padding: 20px 16px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.drug-list-section {
+    margin-bottom: 24px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+}
+
+.section-title-en {
+    font-size: 9px;
+    font-family: 'Special Elite', monospace;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.item-count {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: 'Special Elite', monospace;
+    margin-left: auto;
+}
+
+.drug-list {
+    background: #fffef8;
+    border: 1px solid var(--border-color);
+    padding: 4px 0;
+}
+
+.drug-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px dashed var(--border-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.drug-row:last-child {
+    border-bottom: none;
+}
+
+.drug-row:hover {
+    background: rgba(139, 69, 19, 0.03);
+}
+
+.drug-row-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.drug-number {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: 'Special Elite', monospace;
+    width: 28px;
+}
+
+.drug-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.drug-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.drug-name-en {
+    font-size: 11px;
+    font-family: 'Special Elite', monospace;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.drug-row-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.drug-category {
+    font-size: 10px;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    font-family: 'Special Elite', monospace;
+}
+
+.drug-arrow {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.detail-page {
+    padding-top: 0;
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Noto Serif SC', serif;
+}
+
+.back-btn:hover {
+    color: var(--accent-brown);
+}
+
+.detail-archive-id {
+    font-size: 11px;
+    font-family: 'Special Elite', monospace;
+    color: var(--text-muted);
+}
+
+.detail-content {
+    padding: 4px 0;
+}
+
+.detail-title-section {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px double var(--border-color);
+    margin-bottom: 24px;
+}
+
+.detail-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+.detail-title-en {
+    font-size: 13px;
+    font-family: 'Special Elite', monospace;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.detail-formulation {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.detail-category-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.detail-category-badge {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    background: rgba(139, 69, 19, 0.05);
+}
+
+.detail-category-badge span:first-child {
+    font-size: 12px;
+    color: var(--accent-brown);
+    font-weight: 500;
+    display: block;
+}
+
+.detail-category-badge .badge-en {
+    font-size: 9px;
+    font-family: 'Special Elite', monospace;
+    color: var(--text-muted);
+}
+
+.detail-section {
+    margin-bottom: 24px;
+}
+
+.detail-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 10px;
+    text-align: justify;
+    text-indent: 2em;
+}
+
+.detail-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 10px;
+}
+
+.detail-list-item {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 6px;
+    padding-left: 14px;
+    position: relative;
+}
+
+.detail-list-item::before {
+    content: '●';
+    position: absolute;
+    left: 0;
+    color: var(--accent-brown);
+    font-size: 10px;
+    top: 6px;
+}
+
+.detail-subtitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
+.archive-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--paper-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 10px 16px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.footer-disclaimer {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.footer-version {
+    font-size: 9px;
+    font-family: 'Special Elite', monospace;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .archive-header {
+        padding: 24px 32px;
+    }
+
+    .logo-title {
+        font-size: 18px;
+    }
+
+    .logo-subtitle {
+        font-size: 10px;
+    }
+
+    .seal {
+        width: 64px;
+        height: 64px;
+    }
+
+    .seal-text {
+        font-size: 8px;
+    }
+
+    .seal-text-cn {
+        font-size: 9px;
+    }
+
+    .archive-title {
+        font-size: 30px;
+    }
+
+    .archive-title-en {
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 24px 32px;
+    }
+
+    .drug-row {
+        padding: 16px 20px;
+    }
+
+    .drug-name {
+        font-size: 18px;
+    }
+
+    .drug-name-en {
+        font-size: 12px;
+    }
+
+    .detail-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .detail-title {
+        font-size: 28px;
+    }
+}
